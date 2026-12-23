@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuminaBook 3D — Sách Giáo Khoa Tương Tác 3D</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163853'/%3E%3Cpath d='M8 9a3 3 0 0 1 3-3h13v18H11a3 3 0 0 0-3 3V9Z' fill='none' stroke='%23f4efe4' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Subtle procedural archival paper grain -->
+    <svg class="paper-grain" aria-hidden="true">
+      <filter id="archival-noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#archival-noise)" />
+    </svg>
+
+    <div id="app">
+      <!-- VIEW 1: 3D BOOKSHELF -->
+      <section id="shelf-view" class="view is-active" aria-label="Kệ sách 3D">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5Z" />
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M9 7.5h6M9 11h4" />
+              </svg>
+            </span>
+            <span class="brand-name">LuminaBook</span>
+            <span class="brand-edition">3D STUDIO</span>
+          </div>
+
+          <nav class="filter-bar" aria-label="Phân loại môn học">
+            <div class="filter-pill-bg" id="filter-pill-bg"></div>
+            <button class="filter-btn is-active" data-cat="all">Tất cả</button>
+            <button class="filter-btn" data-cat="natural">Tự nhiên</button>
+            <button class="filter-btn" data-cat="core">Cốt lõi</button>
+            <button class="filter-btn" data-cat="social">Xã hội</button>
+            <button class="filter-btn" data-cat="tech">Ngoại ngữ – Tin</button>
+          </nav>
+
+          <div class="topbar-meta">
+            <span class="meta-count" id="shelf-count">08 ĐẦU SÁCH</span>
+            <button class="sound-chip" id="shelf-sound-btn" title="Bật/tắt âm thanh chạm">
+              <span class="dot"></span>
+              <span class="label">Âm thanh</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="shelf-stage" id="shelf-stage">
+          <div class="shelf-viewport" id="shelf-viewport">
+            <div class="shelf-track" id="shelf-track"></div>
+          </div>
+
+          <!-- Realistic warm oak plank beneath books -->
+          <div class="wooden-plank" aria-hidden="true">
+            <div class="plank-top"></div>
+            <div class="plank-front"></div>
+            <div class="plank-shadow"></div>
+          </div>
+
+          <!-- Active Book Caption & Controls -->
+          <div class="shelf-caption-wrap">
+            <button class="nav-circle" id="btn-prev" aria-label="Sách trước">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+
+            <div class="shelf-caption" id="shelf-caption">
+              <div class="caption-eyebrow" id="caption-eyebrow">KHOA HỌC TỰ NHIÊN · LỚP 12</div>
+              <h1 class="caption-title" id="caption-title">Vật Lí</h1>
+              <p class="caption-sub" id="caption-sub">Cấu tạo chất · Nhiệt động lực học · Mô phỏng 3D trực tiếp</p>
+              <div class="caption-actions">
+                <button class="cta-open" id="btn-inspect-book">
+                  <span>Xem mục lục & Mở sách</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button class="nav-circle" id="btn-next" aria-label="Sách tiếp theo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </main>
+
+        <footer class="shelf-footer">
+          <span>© LUMINABOOK 3D · HỆ THỐNG SÁCH TƯƠNG TÁC CHO TRUNG TÂM</span>
+          <span class="hint-keys">KÉO · CUỘN CHUỘT · ← → · ENTER ĐỂ MỞ</span>
+        </footer>
+      </section>
+
+      <!-- BOOK DETAIL SHEET (Editorial Asymmetric Modal) -->
+      <aside id="detail-sheet" class="detail-sheet" aria-hidden="true">
+        <div class="detail-backdrop" id="detail-backdrop"></div>
+        <div class="detail-panel">
+          <button class="back-pill" id="btn-close-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+            <span>KỆ SÁCH</span>
+            <kbd>ESC</kbd>
+          </button>
+
+          <div class="detail-grid">
+            <div class="detail-left">
+              <div class="detail-badge-row">
+                <span class="detail-pill" id="detail-status">BẢN TƯƠNG TÁC 3D</span>
+                <span class="detail-meta-text" id="detail-grade">CHƯƠNG TRÌNH MỚI · 2026</span>
+              </div>
+              <h2 class="detail-title" id="detail-title">Vật Lí 12</h2>
+              <p class="detail-desc" id="detail-desc"></p>
+
+              <div class="detail-chapters-head">
+                <span>MỤC LỤC NỔI BẬT</span>
+                <span id="detail-chapter-count">06 CHƯƠNG</span>
+              </div>
+              <ol class="detail-chapters" id="detail-chapters"></ol>
+
+              <div class="detail-cta-row">
+                <button class="btn-launch-3d" id="btn-launch-3d">
+                  <span>MỞ SÁCH TRÊN BÀN 3D</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+                <span class="detail-note" id="detail-note">Bao gồm phòng thí nghiệm 3D trực tiếp</span>
+              </div>
+            </div>
+
+            <div class="detail-right">
+              <div class="detail-cover-stage" id="detail-cover-stage"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- VIEW 2: 3D STUDY DESK & OPEN BOOK STAGE -->
+      <section id="stage-view" class="view" aria-label="Bàn học 3D">
+        <div id="webgl-container" class="stage-layer"></div>
+        <div id="css3d-container" class="stage-layer"></div>
+
+        <!-- Subtle warm vignette for depth -->
+        <div class="stage-vignette" aria-hidden="true"></div>
+
+        <!-- Top-left floating header & settings -->
+        <div class="hud-top-left">
+          <button class="glass-btn" id="hud-back-shelf" title="Quay về kệ sách">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+            <span>Kệ sách</span>
+          </button>
+
+          <button class="glass-btn" id="hud-settings-toggle" title="Tùy chỉnh không gian học">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
+              />
+            </svg>
+            <span>Tùy chỉnh</span>
+          </button>
+
+          <div class="hud-book-crumb" id="hud-book-crumb">
+            <span class="crumb-subject">Vật Lí 12</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-lesson" id="crumb-lesson">Bài 1: Cấu tạo chất & Chuyển thể</span>
+          </div>
+        </div>
+
+        <!-- Settings Popover -->
+        <div class="glass-popover" id="settings-popover" aria-hidden="true">
+          <div class="pop-section">
+            <div class="pop-label">KHÔNG GIAN ÁNH SÁNG</div>
+            <div class="segmented" id="lighting-segment">
+              <button class="seg-btn is-active" data-mode="day">Nắng sáng</button>
+              <button class="seg-btn" data-mode="night">Đèn bàn đêm</button>
+            </div>
+          </div>
+
+          <div class="pop-section">
+            <div class="pop-label">ĐỒNG HỒ HỌC TẬP (POMODORO)</div>
+            <div class="pomo-row">
+              <span class="pomo-time" id="pomo-time">25:00</span>
+              <div class="pomo-actions">
+                <button class="mini-btn" id="pomo-toggle">Bắt đầu</button>
+                <button class="mini-btn" id="pomo-reset">Đặt lại</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pop-section">
+            <div class="pop-label">ÂM THANH & HƯỚNG DẪN</div>
+            <div class="pop-hint">
+              Kéo chuột phải hoặc kéo nền gỗ để xoay góc nhìn 3D · Cuộn chuột để phóng to/thu nhỏ.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-side Contextual Lab Controls Overlay (synchronized with active 3D lab) -->
+        <div class="lab-controls-panel" id="lab-controls-panel"></div>
+
+        <!-- Bottom Floating Liquid-Glass Dock -->
+        <div class="hud-dock" id="hud-dock">
+          <button class="dock-btn" id="dock-prev-page" title="Trang trước">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="dock-page-indicator" id="dock-page-indicator">
+            <span class="page-num" id="page-num">01 / 02</span>
+            <span class="page-label" id="page-label">Cấu tạo chất</span>
+          </div>
+
+          <button class="dock-btn" id="dock-next-page" title="Trang tiếp theo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+
+          <div class="dock-divider"></div>
+
+          <button class="dock-pill is-active" data-cam="full" id="cam-full">Toàn sách</button>
+          <button class="dock-pill" data-cam="text" id="cam-text">Đọc lý thuyết</button>
+          <button class="dock-pill" data-cam="lab" id="cam-lab">Soi mô hình 3D</button>
+
+          <div class="dock-divider"></div>
+
+          <button class="dock-btn" id="dock-theme-btn" title="Đổi ánh sáng Nắng sáng / Đèn bàn đêm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
+          <button class="dock-btn is-on" id="dock-sound-btn" title="Bật/tắt âm thanh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M11 5L6 9H2v6h4l5 4V5Z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
